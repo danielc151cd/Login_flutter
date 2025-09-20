@@ -38,218 +38,152 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF667eea), Color(0xFF764ba2), Color(0xFFf093fb)],
-            stops: [0.0, 0.5, 1.0],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFAD0C4), // rosado pastel
+              Color(0xFFFBC2EB), // lila claro
+              Color(0xFFB5FFFC), // celeste suave
+            ],
           ),
         ),
         child: SafeArea(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 50),
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 40),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Logo o título
+                  // Logo / Icono
                   Container(
-                    margin: EdgeInsets.only(bottom: 50),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
-                                blurRadius: 20,
-                                offset: Offset(0, 10),
-                              ),
-                            ],
-                          ),
-                          child: Icon(
-                            Icons.person,
-                            size: 50,
-                            color: Colors.white,
-                          ),
-                        ),
-                        SizedBox(height: 20),
-                        Text(
-                          "Bienvenido",
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                            shadows: [
-                              Shadow(
-                                color: Colors.black.withOpacity(0.3),
-                                offset: Offset(0, 2),
-                                blurRadius: 4,
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: 10),
-                        Text(
-                          "Inicia sesión para continuar",
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.white.withOpacity(0.9),
-                          ),
-                        ),
-                      ],
+                    margin: EdgeInsets.only(bottom: 25),
+                    child: CircleAvatar(
+                      radius: 45,
+                      backgroundColor: Colors.white.withOpacity(0.4),
+                      child: Icon(
+                        Icons.favorite,
+                        size: 40,
+                        color: Colors.pinkAccent,
+                      ),
                     ),
                   ),
 
+                  // Título
+                  Text(
+                    "Bienvenida 💕",
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    "Inicia sesión para continuar",
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.white.withOpacity(0.9),
+                    ),
+                  ),
+                  SizedBox(height: 30),
+
                   // Tarjeta de login
                   Container(
-                    padding: EdgeInsets.all(30),
+                    padding: EdgeInsets.all(22),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.95),
-                      borderRadius: BorderRadius.circular(20),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 20,
-                          offset: Offset(0, 10),
+                          color: Colors.pink.withOpacity(0.15),
+                          blurRadius: 12,
+                          offset: Offset(0, 6),
                         ),
                       ],
                     ),
                     child: Column(
                       children: [
                         // Campo de correo
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.grey[50],
-                            borderRadius: BorderRadius.circular(15),
-                            border: Border.all(
-                              color: Colors.grey[300]!,
-                              width: 1,
+                        TextField(
+                          controller: correoController,
+                          decoration: InputDecoration(
+                            labelText: "Correo",
+                            prefixIcon: Icon(
+                              Icons.email_outlined,
+                              color: Colors.pinkAccent,
+                            ),
+                            filled: true,
+                            fillColor: Colors.pink[50],
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
                             ),
                           ),
-                          child: TextField(
-                            controller: correoController,
-                            decoration: InputDecoration(
-                              labelText: "Correo electrónico",
-                              prefixIcon: Icon(
-                                Icons.email_outlined,
-                                color: Color(0xFF667eea),
-                              ),
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 15,
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey[600]),
-                            ),
-                            keyboardType: TextInputType.emailAddress,
-                          ),
+                          keyboardType: TextInputType.emailAddress,
                         ),
-
-                        SizedBox(height: 20),
+                        SizedBox(height: 15),
 
                         // Campo de contraseña
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.grey[50],
-                            borderRadius: BorderRadius.circular(15),
-                            border: Border.all(
-                              color: Colors.grey[300]!,
-                              width: 1,
+                        TextField(
+                          controller: passController,
+                          decoration: InputDecoration(
+                            labelText: "Contraseña",
+                            prefixIcon: Icon(
+                              Icons.lock_outline,
+                              color: Colors.pinkAccent,
+                            ),
+                            filled: true,
+                            fillColor: Colors.pink[50],
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
                             ),
                           ),
-                          child: TextField(
-                            controller: passController,
-                            decoration: InputDecoration(
-                              labelText: "Contraseña",
-                              prefixIcon: Icon(
-                                Icons.lock_outline,
-                                color: Color(0xFF667eea),
-                              ),
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 15,
-                              ),
-                              labelStyle: TextStyle(color: Colors.grey[600]),
-                            ),
-                            obscureText: true,
-                          ),
+                          obscureText: true,
                         ),
-
-                        SizedBox(height: 30),
+                        SizedBox(height: 20),
 
                         // Botón de login
-                        Container(
+                        SizedBox(
                           width: double.infinity,
-                          height: 55,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0xFF667eea), Color(0xFF764ba2)],
-                            ),
-                            borderRadius: BorderRadius.circular(15),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Color(0xFF667eea).withOpacity(0.3),
-                                blurRadius: 15,
-                                offset: Offset(0, 5),
-                              ),
-                            ],
-                          ),
+                          height: 50,
                           child: ElevatedButton(
                             onPressed: login,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent,
-                              shadowColor: Colors.transparent,
+                              backgroundColor: Colors.pinkAccent,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(15),
                               ),
+                              elevation: 4,
                             ),
                             child: Text(
                               "Iniciar Sesión",
                               style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
                                 color: Colors.white,
                               ),
                             ),
                           ),
                         ),
 
-                        SizedBox(height: 20),
+                        SizedBox(height: 15),
 
                         // Mensaje de error
                         if (mensaje.isNotEmpty)
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 15,
-                              vertical: 10,
+                          Text(
+                            mensaje,
+                            style: TextStyle(
+                              color: Colors.red[400],
+                              fontSize: 14,
                             ),
-                            decoration: BoxDecoration(
-                              color: Colors.red[50],
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color: Colors.red[200]!,
-                                width: 1,
-                              ),
-                            ),
-                            child: Text(
-                              mensaje,
-                              style: TextStyle(
-                                color: Colors.red[600],
-                                fontSize: 14,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
+                            textAlign: TextAlign.center,
                           ),
                       ],
                     ),
                   ),
 
-                  SizedBox(height: 30),
+                  SizedBox(height: 25),
 
                   // Botón de registro
                   TextButton(
@@ -261,60 +195,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       );
                     },
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 30,
-                        vertical: 15,
-                      ),
-                      backgroundColor: Colors.white.withOpacity(0.1),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(25),
-                      ),
-                    ),
                     child: Text(
                       "¿No tienes cuenta? Regístrate",
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 16,
+                        fontSize: 15,
                         fontWeight: FontWeight.w500,
+                        decoration: TextDecoration.underline,
                       ),
-                    ),
-                  ),
-
-                  // Decoraciones adicionales
-                  SizedBox(height: 30),
-                  Container(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.fingerprint,
-                            color: Colors.white.withOpacity(0.7),
-                            size: 20,
-                          ),
-                        ),
-                        SizedBox(width: 20),
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            Icons.security,
-                            color: Colors.white.withOpacity(0.7),
-                            size: 20,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ],

@@ -28,30 +28,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void initState() {
     super.initState();
 
-    // Crear keys para cada tarjeta
     for (int i = 0; i < 5; i++) {
       cardKeys.add(GlobalKey());
     }
 
-    // Controlador principal para la entrada
     _mainController = AnimationController(
       duration: Duration(milliseconds: 1200),
       vsync: this,
     );
 
-    // Controlador para las tarjetas
     _cardController = AnimationController(
       duration: Duration(milliseconds: 800),
       vsync: this,
     );
 
-    // Controlador para animación flotante continua
     _floatingController = AnimationController(
       duration: Duration(seconds: 3),
       vsync: this,
     )..repeat(reverse: true);
 
-    // Animaciones
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _mainController,
@@ -84,14 +79,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       CurvedAnimation(parent: _floatingController, curve: Curves.easeInOut),
     );
 
-    // Iniciar animaciones
     _startAnimations();
   }
 
   void _startAnimations() async {
     _mainController.forward();
-
-    // Esperar un poco y mostrar las tarjetas
     await Future.delayed(Duration(milliseconds: 600));
     setState(() {
       showCards = true;
@@ -122,49 +114,41 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         double cardAnimation = (animationValue - delay).clamp(0.0, 1.0);
 
         return Transform.scale(
-          scale: 0.8 + (cardAnimation * 0.2),
+          scale: 0.9 + (cardAnimation * 0.1),
           child: Transform.translate(
-            offset: Offset((1 - cardAnimation) * 100, 0),
+            offset: Offset((1 - cardAnimation) * 80, 0),
             child: Opacity(
               opacity: cardAnimation,
               child: Container(
                 margin: EdgeInsets.only(bottom: 15),
-                padding: EdgeInsets.all(20),
+                padding: EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [color.withOpacity(0.8), color.withOpacity(0.6)],
+                    colors: [color.withOpacity(0.9), color.withOpacity(0.6)],
                   ),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(18),
                   boxShadow: [
                     BoxShadow(
-                      color: color.withOpacity(0.3),
-                      blurRadius: 15,
-                      offset: Offset(0, 8),
+                      color: color.withOpacity(0.25),
+                      blurRadius: 12,
+                      offset: Offset(0, 6),
                     ),
                   ],
                 ),
                 child: Row(
                   children: [
                     Container(
-                      width: 60,
-                      height: 60,
+                      width: 55,
+                      height: 55,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withOpacity(0.25),
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      child: AnimatedBuilder(
-                        animation: _floatingAnimation,
-                        builder: (context, child) {
-                          return Transform.translate(
-                            offset: Offset(0, _floatingAnimation.value * 0.3),
-                            child: Icon(icon, color: Colors.white, size: 30),
-                          );
-                        },
-                      ),
+                      child: Icon(icon, color: Colors.white, size: 28),
                     ),
-                    SizedBox(width: 20),
+                    SizedBox(width: 18),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,33 +157,25 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             title,
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 16,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 5),
+                          SizedBox(height: 4),
                           Text(
                             subtitle,
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.9),
-                              fontSize: 14,
+                              fontSize: 13,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    AnimatedBuilder(
-                      animation: _rotateAnimation,
-                      builder: (context, child) {
-                        return Transform.rotate(
-                          angle: _rotateAnimation.value * 0.1,
-                          child: Icon(
-                            Icons.arrow_forward_ios,
-                            color: Colors.white.withOpacity(0.7),
-                            size: 16,
-                          ),
-                        );
-                      },
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      color: Colors.white.withOpacity(0.7),
+                      size: 14,
                     ),
                   ],
                 ),
@@ -217,10 +193,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF667eea), Color(0xFF764ba2), Color(0xFFf093fb)],
-            stops: [0.0, 0.5, 1.0],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFFAD0C4), Color(0xFFFBC2EB), Color(0xFFB5FFFC)],
           ),
         ),
         child: SafeArea(
@@ -237,287 +212,121 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       padding: const EdgeInsets.all(20),
                       child: Column(
                         children: [
-                          // Header animado
+                          // Header
                           ScaleTransition(
                             scale: _scaleAnimation,
-                            child: Container(
-                              margin: EdgeInsets.only(bottom: 40),
-                              child: Column(
-                                children: [
-                                  // Avatar animado con efecto flotante
-                                  AnimatedBuilder(
-                                    animation: _floatingAnimation,
-                                    builder: (context, child) {
-                                      return Transform.translate(
-                                        offset: Offset(
-                                          0,
-                                          _floatingAnimation.value,
-                                        ),
-                                        child: Container(
-                                          width: 120,
-                                          height: 120,
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              colors: [
-                                                Colors.white.withOpacity(0.3),
-                                                Colors.white.withOpacity(0.1),
-                                              ],
-                                            ),
-                                            shape: BoxShape.circle,
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black.withOpacity(
-                                                  0.2,
-                                                ),
-                                                blurRadius: 30,
-                                                offset: Offset(0, 15),
-                                              ),
-                                            ],
-                                          ),
-                                          child: AnimatedBuilder(
-                                            animation: _rotateAnimation,
-                                            builder: (context, child) {
-                                              return Transform.rotate(
-                                                angle:
-                                                    _rotateAnimation.value *
-                                                    0.05,
-                                                child: Icon(
-                                                  Icons.account_circle,
-                                                  size: 80,
-                                                  color: Colors.white,
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                      );
-                                    },
+                            child: Column(
+                              children: [
+                                CircleAvatar(
+                                  radius: 55,
+                                  backgroundColor: Colors.white.withOpacity(
+                                    0.3,
                                   ),
-
-                                  SizedBox(height: 20),
-
-                                  // Título de bienvenida
-                                  TweenAnimationBuilder<double>(
-                                    tween: Tween(begin: 0, end: 1),
-                                    duration: Duration(milliseconds: 1000),
-                                    builder: (context, value, child) {
-                                      return Opacity(
-                                        opacity: value,
-                                        child: Transform.scale(
-                                          scale: 0.8 + (value * 0.2),
-                                          child: Text(
-                                            "¡Bienvenido!",
-                                            style: TextStyle(
-                                              fontSize: 32,
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
-                                              shadows: [
-                                                Shadow(
-                                                  color: Colors.black
-                                                      .withOpacity(0.3),
-                                                  offset: Offset(0, 2),
-                                                  blurRadius: 4,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                  child: Icon(
+                                    Icons.person,
+                                    size: 70,
+                                    color: Colors.pinkAccent,
                                   ),
-
-                                  SizedBox(height: 10),
-
-                                  // Nombre del usuario
-                                  TweenAnimationBuilder<double>(
-                                    tween: Tween(begin: 0, end: 1),
-                                    duration: Duration(milliseconds: 1200),
-                                    builder: (context, value, child) {
-                                      return Transform.translate(
-                                        offset: Offset(0, (1 - value) * 20),
-                                        child: Opacity(
-                                          opacity: value,
-                                          child: Text(
-                                            "${widget.usuario.nombresUsuario}",
-                                            style: TextStyle(
-                                              fontSize: 20,
-                                              color: Colors.white.withOpacity(
-                                                0.9,
-                                              ),
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    },
+                                ),
+                                SizedBox(height: 15),
+                                Text(
+                                  "¡Hola, ${widget.usuario.nombresUsuario}! 💕",
+                                  style: TextStyle(
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
                                   ),
-                                ],
-                              ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "Bienvenida a tu perfil",
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color: Colors.white.withOpacity(0.9),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
 
-                          // Tarjetas de información con animaciones escalonadas
+                          SizedBox(height: 35),
+
+                          // Tarjetas
                           if (showCards) ...[
                             _buildAnimatedCard(
                               icon: Icons.fingerprint,
                               title: "ID de Usuario",
                               subtitle: "${widget.usuario.idUsuario}",
-                              color: Color(0xFF4CAF50),
+                              color: Colors.pinkAccent,
                               index: 0,
                             ),
-
                             _buildAnimatedCard(
                               icon: Icons.email,
-                              title: "Correo Electrónico",
+                              title: "Correo",
                               subtitle: "${widget.usuario.correoUsuario}",
-                              color: Color(0xFF2196F3),
+                              color: Colors.purpleAccent,
                               index: 1,
                             ),
-
                             _buildAnimatedCard(
                               icon: Icons.person,
                               title: "Nombre Completo",
                               subtitle:
                                   "${widget.usuario.nombresUsuario} ${widget.usuario.apellidosUsuarios}",
-                              color: Color(0xFF9C27B0),
+                              color: Colors.teal,
                               index: 2,
                             ),
-
                             _buildAnimatedCard(
                               icon: Icons.account_box,
-                              title: "Usuario de Login",
+                              title: "Usuario",
                               subtitle: "${widget.usuario.nomloginUsuario}",
-                              color: Color(0xFFFF9800),
+                              color: Colors.orangeAccent,
                               index: 3,
                             ),
-
                             _buildAnimatedCard(
                               icon: Icons.security,
                               title: "Rol del Sistema",
                               subtitle: "Nivel ${widget.usuario.idRol}",
-                              color: Color(0xFFF44336),
+                              color: Colors.redAccent,
                               index: 4,
                             ),
                           ],
 
                           SizedBox(height: 30),
 
-                          // Botones de acción animados
-                          AnimatedBuilder(
-                            animation: _cardController,
-                            builder: (context, child) {
-                              return Opacity(
-                                opacity: _cardController.value,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: TweenAnimationBuilder<double>(
-                                        tween: Tween(begin: 0, end: 1),
-                                        duration: Duration(milliseconds: 1500),
-                                        builder: (context, value, child) {
-                                          return Transform.scale(
-                                            scale: value,
-                                            child: Container(
-                                              height: 50,
-                                              decoration: BoxDecoration(
-                                                gradient: LinearGradient(
-                                                  colors: [
-                                                    Colors.white.withOpacity(
-                                                      0.2,
-                                                    ),
-                                                    Colors.white.withOpacity(
-                                                      0.1,
-                                                    ),
-                                                  ],
-                                                ),
-                                                borderRadius:
-                                                    BorderRadius.circular(15),
-                                                border: Border.all(
-                                                  color: Colors.white
-                                                      .withOpacity(0.3),
-                                                  width: 1,
-                                                ),
-                                              ),
-                                              child: ElevatedButton(
-                                                onPressed: () {
-                                                  Navigator.pop(context);
-                                                },
-                                                style: ElevatedButton.styleFrom(
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  shadowColor:
-                                                      Colors.transparent,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          15,
-                                                        ),
-                                                  ),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Icon(
-                                                      Icons.logout,
-                                                      color: Colors.white,
-                                                      size: 18,
-                                                    ),
-                                                    SizedBox(width: 8),
-                                                    Text(
-                                                      "Cerrar Sesión",
-                                                      style: TextStyle(
-                                                        color: Colors.white,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ],
+                          // Botón cerrar sesión
+                          SizedBox(
+                            width: double.infinity,
+                            height: 48,
+                            child: ElevatedButton(
+                              onPressed: () => Navigator.pop(context),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.pinkAccent,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-                              );
-                            },
-                          ),
-
-                          SizedBox(height: 20),
-
-                          // Partículas decorativas animadas
-                          Container(
-                            height: 80,
-                            child: AnimatedBuilder(
-                              animation: _floatingController,
-                              builder: (context, child) {
-                                return Stack(
-                                  children: List.generate(5, (index) {
-                                    double offset =
-                                        (_floatingAnimation.value *
-                                            (index + 1) *
-                                            0.3) %
-                                        100;
-                                    return Positioned(
-                                      left: (index * 60.0) % 300,
-                                      top: offset,
-                                      child: Container(
-                                        width: 20,
-                                        height: 20,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.1),
-                                          shape: BoxShape.circle,
-                                        ),
-                                      ),
-                                    );
-                                  }),
-                                );
-                              },
+                                elevation: 4,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.logout,
+                                    color: Colors.white,
+                                    size: 18,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    "Cerrar Sesión",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
+                          SizedBox(height: 20),
                         ],
                       ),
                     ),
